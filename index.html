@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>PLC Factory Defense</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f0f0f0;
+}
+
+h1 {
+    color: #333;
+}
+
+#game {
+    width: 800px;
+    height: 400px;
+    margin: auto;
+    position: relative;
+    background: white;
+    border: 2px solid black;
+}
+
+.path {
+    position: absolute;
+    top: 180px;
+    width: 100%;
+    height: 40px;
+    background: #ccc;
+}
+
+.enemy {
+    width: 30px;
+    height: 30px;
+    background: red;
+    border-radius: 50%;
+    position: absolute;
+    top: 185px;
+    left: 0;
+}
+
+.tower {
+    width: 50px;
+    height: 50px;
+    background: green;
+    position: absolute;
+    border-radius: 8px;
+    color: white;
+    line-height: 50px;
+    cursor: pointer;
+}
+
+#controls {
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🏭 PLC Factory Defense</h1>
+
+<p>
+XP: <span id="xp">0</span>
+</p>
+
+<div id="controls">
+    <button onclick="placeTower()">Place Sensor Tower</button>
+</div>
+
+<div id="game">
+    <div class="path"></div>
+</div>
+
+<script>
+
+let xp = 0;
+
+const game = document.getElementById('game');
+
+function placeTower() {
+
+    const tower = document.createElement('div');
+
+    tower.className = 'tower';
+    tower.innerText = 'I:0';
+
+    tower.style.left = '250px';
+    tower.style.top = '100px';
+
+    game.appendChild(tower);
+}
+
+function spawnEnemy() {
+
+    const enemy = document.createElement('div');
+
+    enemy.className = 'enemy';
+
+    game.appendChild(enemy);
+
+    let pos = 0;
+
+    const move = setInterval(() => {
+
+        pos += 2;
+
+        enemy.style.left = pos + 'px';
+
+        const towers = document.querySelectorAll('.tower');
+
+        towers.forEach(tower => {
+
+            const towerX = tower.offsetLeft;
+
+            if (Math.abs(pos - towerX) < 40) {
+
+                clearInterval(move);
+
+                enemy.remove();
+
+                xp += 100;
+
+                document.getElementById('xp').innerText = xp;
+            }
+        });
+
+        if (pos > 770) {
+
+            clearInterval(move);
+            enemy.remove();
+        }
+
+    }, 20);
+}
+
+setInterval(spawnEnemy, 3000);
+
+</script>
+
+</body>
+</html>
